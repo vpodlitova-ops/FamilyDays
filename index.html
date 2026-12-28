@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Family Days 2027</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">FAMILY DAYS IN 2027</div>
+        <h1 class="title">Семейный календарь</h1>
+      </div>
+      <div class="countdown" id="countdownBadge">...</div>
+    </header>
+
+    <section class="legend">
+      <span class="pill"><i class="dot red"></i> BIG DAY</span>
+      <span class="pill"><i class="dot cream"></i> COZY DAY</span>
+      <span class="pill"><i class="dot cake"></i> ДР / Энди</span>
+    </section>
+
+    <main id="view-calendar" class="view active">
+      <div class="month-nav">
+        <button id="prevMonth" class="icon-btn" aria-label="Предыдущий месяц">‹</button>
+        <div class="month-label" id="monthLabel">Январь 2027</div>
+        <button id="nextMonth" class="icon-btn" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="grid" id="calendarGrid"></div>
+
+      <div class="day-card" id="dayCard">
+        <div class="day-card-head">
+          <div>
+            <div class="day-date" id="selectedDateLabel">Выберите дату</div>
+            <div class="day-type" id="selectedTypeLabel">Нажмите на день в сетке</div>
+          </div>
+          <span class="tag" id="selectedStatusTag">2027</span>
+        </div>
+        <p class="day-desc" id="selectedDesc"></p>
+        <div class="votes-box" id="votesBox"></div>
+        <div class="actions-row">
+          <button class="btn primary" id="voteBtn">👍 Голосую</button>
+          <button class="btn ghost" id="ticketBtn" disabled>🎟 Билеты</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-wishlist" class="view">
+      <div class="tabs">
+        <button class="tab active" data-cat="movie">🎬 Фильмы</button>
+        <button class="tab" data-cat="restaurant">🍽 Рестораны</button>
+      </div>
+      <div class="wishlist-toolbar">
+        <button class="btn primary" id="spinBtn">🎲 Рулетка</button>
+        <button class="btn ghost" id="addWishBtn">➕ Добавить</button>
+      </div>
+      <div class="spin-result" id="spinResult" hidden></div>
+      <div class="cards" id="wishlistCards"></div>
+    </main>
+
+    <main id="view-album" class="view">
+      <div class="album-head">
+        <h2>Альбом 2027</h2>
+        <button class="btn ghost" id="albumUploadHintBtn">+ Загрузить в боте</button>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </main>
+
+    <main id="view-admin" class="view">
+      <h2>Админ-панель</h2>
+      <div class="admin-card">
+        <label>Месяц (1–12)</label>
+        <input type="number" id="admMonth" min="1" max="12" value="1" />
+        <label>Утверждённое событие</label>
+        <input type="text" id="admTitle" placeholder="Например: Термы" />
+        <label>Дата и время</label>
+        <input type="text" id="admDt" placeholder="31 января, 11:00" />
+        <button class="btn primary" id="admSavePlanBtn">📌 Сохранить план</button>
+      </div>
+      <div class="admin-card">
+        <label>Рассылка всей семье</label>
+        <textarea id="admBroadcast" rows="3" placeholder="Скоро Family Day! Заходите голосовать."></textarea>
+        <button class="btn ghost" id="admSendBroadcastBtn">📢 Отправить рассылку</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="calendar">📅 Календарь</button>
+      <button class="nav-btn" data-view="wishlist">🍿 Вишлист</button>
+      <button class="nav-btn" data-view="album">📸 Альбом</button>
+      <button class="nav-btn" data-view="admin" id="adminNavBtn">⚙️ Админ</button>
+    </nav>
+  </div>
+
+  <div class="modal" id="wishModal" hidden>
+    <div class="modal-box">
+      <h3>Новая идея</h3>
+      <input type="text" id="wishTitleInput" placeholder="Название фильма или ресторана" />
+      <input type="text" id="wishNoteInput" placeholder="Короткая заметка (необязательно)" />
+      <div class="actions-row">
+        <button class="btn primary" id="wishSaveBtn">Сохранить</button>
+        <button class="btn ghost" id="wishCancelBtn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
